@@ -1,0 +1,130 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Critical Thinking Quiz: Chapters 1 and 2</title>
+<style>
+body{margin:0;background:#050b1a;color:#e8eefc;font:17px/1.55 Georgia,serif}
+main{max-width:720px;margin:auto;padding:24px 16px 60px}
+h1{font-size:1.9rem;line-height:1.2}h2{margin-top:40px;color:#7fb0ff;border-bottom:1px solid #223a6b;padding-bottom:6px}
+.q{margin:28px 0}.q p{margin:0 0 10px;white-space:pre-line}
+button{display:block;width:100%;text-align:left;margin:6px 0;padding:10px 14px;background:#0c1731;color:inherit;border:1px solid #274274;border-radius:6px;font:inherit;cursor:pointer}
+button:focus-visible{outline:2px solid #7fb0ff}button:disabled{cursor:default}
+.ok{background:#0f4a34;border-color:#4fd1a0}.no{background:#511c2a;border-color:#ff7b8f}
+.e{display:none;margin-top:8px;padding-left:12px;border-left:3px solid #ffd166}
+#s{position:sticky;top:0;background:#050b1a;padding:10px 0;color:#ffd166;border-bottom:1px solid #223a6b}
+</style></head><body><main>
+<h1>Critical Thinking: challenge questions</h1>
+<div>LOCT 1011, Chapters 1 and 2. Tap an answer to see why.</div>
+<div id="s" aria-live="polite"></div><div id="z"></div></main>
+<script>
+// [question, correct, wrong, wrong, wrong, explanation, page]
+const C1=[
+["A person knows thousands of facts but never asks what they mean. Why is this not philosophical wisdom in the Socratic sense?","It lacks a critical habit and reverence for truth","It lacks professional technical skill","It lacks a single fixed subject matter","It lacks religious revelation","For Socrates, wisdom is critical vigilance and respect for truth, not stored information.",3],
+["Why is philosophy harder to define than geography?","It deals mainly with universal issues, not one specific subject matter","It has no methods of inquiry","It studies only things that cannot be understood","It is only a list of personal opinions","Philosophy is identified by its issues and its activity, not by one object of study.",2],
+["“My philosophy is: never lend money.” Which sense of philosophy is this?","Informal sense: having a philosophy","Formal sense: doing philosophy","Logical analysis of language","Meta-ethics","An attitude held, often uncritically, is “having” a philosophy. Doing it means examining that attitude.",5],
+["“Is reality made of matter, spirit, or both?” belongs mainly to which aspect of metaphysics?","Ontology","Cosmology","Theology","Anthropology","Ontology asks what it means to exist. Cosmology asks about the origin and order of the universe.",10],
+["A stick looks bent in water. What does this most directly challenge?","Uncritical trust in sense experience","The validity of formal logic","The existence of intuition","The authority of textbooks","Sense data can be incomplete or misleading.",12],
+["Which claim would a rationalist most likely accept?","Sensations are raw material that the mind must organize","Only sense observation yields knowledge","Sudden insight never needs checking","Tradition is the final test of truth","Rationalism stresses the mind’s contribution to knowledge.",13],
+["What is the main risk of a perfectly consistent logical system?","It may be disconnected from the external world","It must contain contradictions","It cannot have premises","It depends only on emotion","A system is only as sound as its premises. Consistency alone does not guarantee truth.",13],
+["“What does the word ‘good’ mean?” is a question for:","Meta-ethics","Normative ethics","Applied ethics","Aesthetics","Meta-ethics studies the meaning of ethical terms. Normative ethics seeks standards; applied ethics handles specific problems.",16],
+["According to the Russell passage, uncertainty is valuable because it:","Widens possibilities and frees us from the tyranny of custom","Proves that nothing can be known","Makes science unnecessary","Gives final answers","Doubt keeps wonder alive and challenges dogmatism.",19],
+["Literal meaning of “philosophy”?", "Love of wisdom", "Study of nature", "Science of argument", "Theory of value", "Greek philo (love) and sophia (wisdom).", 3],
+["Who first used the word “philosopher”?", "Pythagoras", "Plato", "Aristotle", "Gorgias", "He applied it to a person with marked curiosity.", 3],
+["According to Socrates, philosophy begins in:", "Wonder", "Certainty", "Authority", "Revelation", "Wonder prompts questioning.", 3],
+["Best way to learn philosophy?", "To philosophize", "To memorize theories", "To accept experts", "To avoid disputes", "It is an activity, not just content.", 2],
+["Philosophy’s critical side mainly:", "Analyzes and evaluates proposed answers", "Builds instruments", "Collects statistics", "Preserves tradition", "The constructive side formulates answers; the critical side tests them.", 4],
+["Which is NOT a reason philosophers disagree?", "Philosophy forbids evidence", "Different assumptions", "A changing world", "Incomplete evidence", "Disagreement comes from viewpoints, change and limited evidence.", 5],
+["Combining the sciences into one worldview shows philosophy as:", "A view of the whole", "Only language analysis", "An informal attitude", "A technical skill", "It integrates knowledge into a consistent whole.", 6],
+["A narrow linguistic view says philosophy should mainly:", "Clarify terms and expose confusion", "Build world views", "Prove revelation", "Judge artworks", "Analysis of language becomes its central task.", 7],
+["Which is a question of fact, not a philosophical one?", "Did Ram lie on his tax return?", "What is truth?", "What is right?", "Is the universe friendly?", "It is settled by checking particular facts.", 7],
+["“Metaphysics” literally refers to works:", "After the physics", "About the mind only", "Against science", "On moral law", "Andronicus named Aristotle’s writings that way.", 8],
+["“How did the universe originate?” is:", "Cosmological", "Ontological", "Anthropological", "Epistemological", "Cosmology studies origin and order.", 9],
+["“Why does evil exist if God is good?” is:", "Theological", "Cosmological", "Aesthetic", "Logical", "It concerns God’s nature.", 10],
+["“Do humans have free will?” falls under which aspect?", "Anthropological", "Cosmological", "Aesthetic", "Ontological", "It concerns human beings.", 10],
+["Epistemology mainly studies:", "Knowledge", "Beauty", "Government", "Argument form only", "Its nature, sources and validity.", 10],
+["Claiming reliable knowledge is impossible is:", "Skepticism", "Empiricism", "Rationalism", "Intuitionism", "Gorgias expressed this view.", 11],
+["Professing ignorance about God’s existence is:", "Agnosticism", "Nihilism", "Emotivism", "Rationalism", "It neither affirms nor denies God.", 11],
+["Absolute truth is:", "True regardless of time or place", "True only today", "A private feeling", "Always revealed by the senses", "Relative truth can change.", 11],
+["Empiricism locates knowledge mainly in:", "The senses", "Pure reason", "Tradition", "Revelation", "Seeing, hearing and so on.", 12],
+["A sudden flash of insight is:", "Intuition", "Authority", "Deduction", "Sensation", "It bypasses conscious reasoning.", 13],
+["Which source presupposes a supernatural reality?", "Revelation", "Reason", "Intuition", "Sensation", "God communicates into the natural order.", 13],
+["Accepting a textbook’s claim relies on:", "Authority", "Revelation", "Intuition", "Direct observation", "Experts and tradition sanction it.", 14],
+["The module suggests knowledge sources are best treated as:", "Complementary", "Enemies", "Equally infallible", "Useless", "No single source supplies all knowledge.", 14],
+["Axiology is the study of:", "Value", "Existence", "Knowledge", "Language", "It covers ethics, aesthetics and political values.", 14],
+["Debating euthanasia with moral principles is:", "Applied ethics", "Meta-ethics", "Aesthetics", "Cosmology", "General principles are applied to a specific case.", 16],
+["Which is a normative theory?", "Virtue ethics", "Emotivism", "Prescriptivism", "Moral nihilism", "The other three are listed as meta-ethics.", 16],
+["“Is beauty objective?” belongs to:", "Aesthetics", "Logic", "Ontology", "Applied ethics", "Aesthetics studies beauty and art.", 17],
+["“What form of government is best?” belongs to:", "Social and political philosophy", "Meta-ethics", "Epistemology", "Cosmology", "It judges values in civil society.", 17],
+["Logic is primarily the study of:", "Correct reasoning", "Winning quarrels", "Beauty", "Sense data", "It gives principles for evaluating arguments.", 17],
+["“The unexamined life is not worth living” is from:", "Socrates", "Russell", "Pythagoras", "Gorgias", "It stresses self-examination.", 17],
+["Developing your own opinions and beliefs is:", "Intellectual independence", "Dogmatism", "Skepticism", "Maintenance need", "A mark of self-actualization.", 18],
+["Which is a maintenance need?", "Shelter", "Creativity", "Self-expression", "Realizing potential", "It keeps a person alive and secure.", 18]];
+const C2=[
+["Which is a statement?","Ethiopia was colonized by Germany.","Give me your ID card.","Would you close the window?","Let us study together.","A statement is true or false. A false sentence is still a statement.",22],
+["“Abel must be tired, for he worked all night.” The premise is:","He worked all night","Abel must be tired","Both clauses","Neither clause","“For” introduces a premise. The other clause is the conclusion.",25],
+["“Since Edison invented the phonograph, there have been many technological developments.” This is:","Not an argument, because “since” refers to time","A deductive argument","An inductive argument","A conditional statement","An indicator word alone never proves there is an argument.",30],
+["“If it rains, the road will be wet.” Why is this not an argument?","It claims neither that it rains nor that the road is wet","It has only one possible truth value","It is about the future","It contains no nouns","A single conditional asserts a link, not a premise offered for a conclusion.",39],
+["“Metal expands in summer because heat increases particle motion.” If the expansion is already accepted, this is:","An explanation","An argument from authority","An illustration","A warning","It shows why something happens, not that it happens.",37],
+["Being a dog is ___ for being an animal.","Sufficient but not necessary","Necessary but not sufficient","Both necessary and sufficient","Neither necessary nor sufficient","Any dog is an animal, but many animals are not dogs.",41],
+["“Three, five and seven are prime. So all odd numbers between two and eight are prime.” This is:","Deductive, from particular to general","Inductive, because it moves to the general","An explanation","Deductive, from general to particular","The listed cases cover every member, so the conclusion follows necessarily.",51],
+["“All emeralds found so far were green. So the next one will be green.” This is:","Inductive, from general to particular","Deductive, from general to particular","Deductive, because it says “will”","A non-argument","It is a prediction: probable, not guaranteed.",51],
+["All cats are fish. All fish are birds. So all cats are birds. This argument is:","Valid but unsound","Invalid and unsound","Valid and sound","Invalid but sound","The form guarantees the conclusion if the premises were true, but they are false.",55],
+["All dogs are animals. All cats are animals. So all dogs are cats. This is:","Invalid: true premises lead to a false conclusion","Valid but unsound","Weak but cogent","Sound","True premises with a false conclusion can never be valid.",54],
+["Which can a sound argument never have?","A false conclusion","Two premises","A true premise","A conditional premise","Sound means valid with all true premises, so the conclusion must be true.",57],
+["3 random apples from 100 are tasty, so probably all 100 are. The best verdict is:","Weak, therefore uncogent","Strong and cogent","Invalid but cogent","Strong but uncogent","The sample is too small. A weak argument cannot be cogent.",58],
+["A strong argument has true premises but ignores important evidence against its conclusion. It is:","Uncogent","Cogent","Sound","Valid","Cogency also requires that no outweighing evidence is overlooked.",61],
+["The Greek word logos includes the meaning:", "Reason", "Beauty", "Love", "Value", "Logic derives from logos.", 20],
+["The primary subject matter of logic is:", "Argument", "Emotion", "Grammar", "History", "Logic evaluates arguments.", 22],
+["In logic, an argument is:", "Statements where premises claim to support a conclusion", "A verbal fight", "Any two sentences", "A list of questions", "A claim of support is essential.", 22],
+["How many conclusions does one argument have?", "Exactly one", "At least two", "None", "Any number", "It may have several premises.", 23],
+["Which can be true or false?", "A statement", "A command", "A question", "An exclamation", "Only statements have truth value.", 22],
+["Which is a conclusion indicator?", "Consequently", "Because", "Since", "Given that", "The others introduce premises.", 24],
+["Which is a premise indicator?", "Inasmuch as", "Hence", "Therefore", "Thus", "It introduces a reason.", 25],
+["With “for this reason”, the conclusion comes:", "After the phrase", "Before the phrase", "Nowhere", "In a question", "The premise comes before it.", 26],
+["A passing comment in an argumentative passage is:", "Neither premise nor conclusion", "A premise", "The conclusion", "An indicator", "It does not support the claim.", 27],
+["The inferential claim is that:", "Something follows from the evidence", "All premises are true", "The author is sincere", "Indicators are present", "It is about the reasoning link.", 29],
+["Deciding whether premises are actually true concerns the:", "Factual claim", "Inferential claim", "Indicator", "Syllogism", "It often lies outside logic.", 29],
+["“Never confide secrets to strangers.” is a:", "Warning", "Report", "Argument", "Explanation", "No evidence is offered.", 32],
+["“I suggest you review your notes tonight.” is:", "A piece of advice", "A deduction", "An explanation", "A generalization", "It recommends without proving.", 32],
+["“We believe schools should teach art.” alone is:", "A statement of belief", "An argument", "A conditional", "An illustration", "No support is given.", 32],
+["Sentences on one topic where none supports another are:", "Loosely associated statements", "A syllogism", "A causal inference", "An explanation", "There is no inferential claim.", 32],
+["A newspaper quoting an official’s reasoning, without endorsing it, is:", "A report", "The writer’s argument", "A warning", "An illustration", "The author only reports.", 33],
+["A topic sentence developed but not proved is:", "Expository", "Deductive", "Predictive", "Conditional", "The aim is elaboration.", 34],
+["“Molecules have formulas. Thus water is H2O.” is:", "An illustration", "A prediction", "A causal argument", "A disjunctive syllogism", "“Thus” shows how, not proof.", 35],
+["An example offered to prove a disputed claim is:", "An argument from example", "A mere report", "A warning", "A command", "The example works as evidence.", 36],
+["In an explanation, the explanandum is:", "The event being explained", "The explaining statements", "The false premise", "The indicator", "The explanans does the explaining.", 37],
+["Premises aim to prove; the explanans aims to:", "Shed light on why", "Command action", "Express doubt", "Define value", "The event is already accepted.", 37],
+["In “You pass if you study”, the antecedent is:", "You study", "You pass", "The whole sentence", "There is none", "The clause after “if” is the antecedent.", 39],
+["B is necessary for A when:", "A cannot occur without B", "B alone guarantees A", "A and B never meet", "A is false", "Animal is necessary for dog.", 41],
+["“If X is a dog, X is an animal” is equivalent to:", "If X is not an animal, X is not a dog", "If X is an animal, X is a dog", "If X is not a dog, X is not an animal", "No animal is a dog", "This is the contrapositive.", 42],
+["A deductive argument claims the conclusion follows:", "Necessarily", "Probably", "Never", "By authority only", "True premises are claimed to guarantee it.", 43],
+["An inductive argument claims the conclusion follows:", "Probably", "Necessarily", "By definition", "Without premises", "It could still be false.", 44],
+["Which word suggests induction?", "Likely", "Necessarily", "Absolutely", "Definitely", "It signals probability.", 45],
+["A field is 10 m on each side, so its area is 100 m². This is:", "Argument from mathematics", "Analogy", "Prediction", "Authority", "Computation makes it deductive.", 47],
+["“Kebede is a physician, so he is a doctor.” rests on:", "Definition", "A sample", "A sign", "Cause", "The words’ meanings give necessity.", 47],
+["“No A are B. All C are A. So no C are B.” is a:", "Categorical syllogism", "Disjunctive syllogism", "Hypothetical syllogism", "Generalization", "It uses all and no.", 48],
+["“Either tea or coffee. Not tea. So coffee.” is:", "Disjunctive syllogism", "Categorical syllogism", "Analogy", "Causal inference", "It has an either-or premise.", 48],
+["“If P then Q. If Q then R. So if P then R.” is:", "Hypothetical syllogism", "Disjunctive syllogism", "Prediction", "Authority", "Its premises are conditionals.", 48],
+["Dark clouds gather, so it will rain tonight:", "Prediction", "Definition", "Mathematics", "Categorical syllogism", "It moves from present to future.", 49],
+["Two similar phones; one is fast, so the other is too:", "Analogy", "Generalization", "Authority", "Definition", "Similarity carries the inference.", 49],
+["Judging a whole group from a sample is:", "Inductive generalization", "Deduction", "Explanation", "Disjunction", "The conclusion goes beyond the sample.", 49],
+["A witness said so, therefore it happened:", "Argument from authority", "Argument from definition", "Analogy", "Illustration", "The witness may be wrong or lying.", 50],
+["A “No Parking” post, so parking is banned here:", "Argument from sign", "Prediction", "Analogy", "Mathematics", "The sign may be mistaken.", 50],
+["Food is dry, so it was overcooked:", "Causal inference", "Definition", "Warning", "Report", "It reasons from effect to cause.", 50],
+["A valid argument means:", "True premises would force the conclusion", "All statements are true", "The conclusion is popular", "Premises are probable", "Validity is about the link.", 52],
+["Which combination proves a deductive argument invalid?", "True premises, false conclusion", "False premises, true conclusion", "False premises, false conclusion", "True premises, true conclusion", "Valid reasoning cannot lead from truth to falsity.", 54],
+["An invalid deductive argument is:", "Unsound", "Sound", "Cogent", "Strong", "Soundness requires validity.", 57],
+["Strength of inductive arguments:", "Comes in degrees", "Is all or nothing", "Equals truth", "Depends only on indicators", "Validity has no degrees; strength does.", 59],
+["A larger random sample usually makes an argument:", "Stronger", "Deductive", "Invalid", "An explanation", "It gives more support.", 59],
+["A cogent argument is:", "Strong with all true premises", "Valid with false premises", "Weak with true premises", "Any true conclusion", "Also no weightier evidence is ignored.", 61],
+["Which pair evaluates inductive arguments?", "Strength and cogency", "Validity and soundness", "Truth and beauty", "Definition and genus", "Validity and soundness apply to deduction.", 57],
+["Which should be tested first?", "The inferential claim", "The factual claim", "The author’s motive", "The length", "Bad reasoning makes an argument worthless.", 52],
+["A sound argument must be:", "Valid with all true premises", "Strong with probable premises", "Invalid but true", "Inductive", "Both conditions are required.", 56]];
+const z=document.getElementById('z'),s=document.getElementById('s');let n=0,done=0,score=0;
+const show=()=>s.textContent=`Score ${score} of ${done} answered (${n} questions)`;
+for(const[title,list]of[["Chapter 1: Logic and philosophy",C1],["Chapter 2: Basic concepts of logic",C2]]){
+z.insertAdjacentHTML('beforeend',`<h2>${title}</h2>`);
+for(const[q,a,b,c,d,why,pg]of list){
+const el=document.createElement('div');el.className='q';el.innerHTML=`<p><b>${++n}.</b> ${q}</p>`;
+const e=document.createElement('div');e.className='e';e.textContent=`Answer: ${a}. ${why} (Module p. ${pg})`.replace('..','.');
+const bs=[a,b,c,d].sort(()=>Math.random()-.5).map(t=>{const x=document.createElement('button');x.textContent=t;x.onclick=()=>{done++;if(t===a)score++;else x.className='no';bs.forEach(y=>{y.disabled=true;if(y.textContent===a)y.className='ok'});e.style.display='block';show()};el.appendChild(x);return x});
+el.appendChild(e);z.appendChild(el)}}
+show();
+</script></body></html>
